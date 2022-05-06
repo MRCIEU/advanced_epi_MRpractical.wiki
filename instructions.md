@@ -1,11 +1,12 @@
 ---
 MR of DNAm on triglycerides
 ---
-
+```{r}
 library(ieugwasr)
 library(dplyr)
 library(TwoSampleMR)
 library(httr)
+```
 
 ## 1. Gather and organise data
 
