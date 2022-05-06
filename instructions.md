@@ -36,7 +36,7 @@ res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
 ```
 
-Format clumped data for MR analysis
+### Format clumped data for MR analysis
 ```
 exposure_dat <- clumped %>%
   ungroup() %>%
@@ -65,18 +65,19 @@ exposure_dat %>%
   summarise(number_probes=n())
 ```
 
-Extract mQTL variants from Triglycerides GWAS
+### Extract mQTL variants from Triglycerides GWAS
+
 ```{r}
 outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
   
 ```
-Harmonise exposure and outcome data
+### Harmonise exposure and outcome data
 
 ```{r}
 dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
 
-2. Perform basic MR analysis of each DNAm site on Triglycerides
+## 2. Perform basic MR analysis of each DNAm site on Triglycerides
 
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 
