@@ -26,10 +26,10 @@ DNAm sites have a cis region which often harbour a single cis-acting mQTL, and o
 
 ## 1. Gather and organise data
 
-We will perform MR analysis of DNAm on FEV1. The FEV1 GWAS used will be:
+We will perform MR analysis of DNAm on triglycerides. The triglycerides GWAS used will be:
 
 ```{r}
-gwasinfo("ebi-a-GCST007432") %>% str()
+gwasinfo("ieu-a-302") %>% str()
 ```
 
 The mQTL results will be obtained from the GoDMC summary data which is available at https://github.com/MRCIEU/godmc_phase2_analysis.
