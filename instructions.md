@@ -1,5 +1,5 @@
 ---
-title: "MR of DNAm on triglycerides"
+MR of DNAm on triglycerides
 output: html_notebook
 ---
 
