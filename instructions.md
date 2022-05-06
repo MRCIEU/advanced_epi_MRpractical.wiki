@@ -78,9 +78,9 @@ dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
 
 ## 2. Perform basic MR analysis of each DNAm site on Triglycerides
-
+```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
-
+```
 
 #load("/user/home/epzjlm/scratch/database_files/snps.rdata")
 #snp_1kg<-out_df2
