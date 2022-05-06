@@ -82,6 +82,7 @@ dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
 
+```{r}
 #load("/user/home/epzjlm/scratch/database_files/snps.rdata")
 #snp_1kg<-out_df2
 #m <- match(clumped$snp, snp_1kg$name)
@@ -89,7 +90,4 @@ res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 #table(clumped$snp == snp_1kg$name[m])
 #clumped$rsid[!is.na(m)] <- na.exclude(snp_1kg$rsid[m])
 
-```
-
-  write.csv(., "tab_mr_het.csv")
 ```
