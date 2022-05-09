@@ -45,7 +45,7 @@ res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
 y<-meffil.get.features("450k")
 m<-match(clumped$cpg,y$name)
-clumped<-data.frame(clumped,y[m,c("snpchr","snppos")])
+clumped<-data.frame(clumped,y[m,c("chromosome","position")])
 ```
 
 The most relevant column names for this practical are:
