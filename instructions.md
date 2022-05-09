@@ -133,7 +133,7 @@ Once the exposure and outcome data are harmonised, we have effects and standard 
 
 ## 2. Perform basic MR analysis of each DNAm site on Triglycerides (DNAm --> triglycerides)
 
-The mr() function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`.
+The `mr()` function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`.
 
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
