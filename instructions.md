@@ -46,35 +46,34 @@ clumped<-data.frame(clumped)
 You can read more about how these data are generated here.
 
 The most relevant column names for this practical are:
-COLUMN NAMES
 
-cpg=450k cpg
+_cpg=450k cpg_
 
-snp={CHR}:{POS}:{SNP/INDEL} (positions are on build 37, A,C,T,G alleles are coded as SNPs)
+_snp={CHR}:{POS}:{SNP/INDEL} (positions are on build 37, A,C,T,G alleles are coded as SNPs)_
 
-beta_a1: Regression coefficient of allele 1 from fixed effects meta analysis
+_beta_a1: Regression coefficient of allele 1 from fixed effects meta analysis_
 
-se: Standard error fixed effects meta analysis
+_se: Standard error fixed effects meta analysis_
 
-pval: Pvalue fixed effects meta analysis
+_pval: Pvalue fixed effects meta analysis_
 
-samplesize: Samplesize used in fixed effects meta analysis
+_samplesize: Samplesize used in fixed effects meta analysis_
 
-a1: Effect allele
+_a1: Effect allele_
 
-a2: Non effect allele
+_a2: Non effect allele_
 
-freq_a1: Effect allele frequency
+_freq_a1: Effect allele frequency_
 
-cistrans: cis=1, Cis: Distance between SNP-CpG <1 MB
+_cistrans: cis=1, Cis: Distance between SNP-CpG <1 MB_
 
-num_studies: Number of studies used in fixed effects meta analysis
+_num_studies: Number of studies used in fixed effects meta analysis_
 
-direction: Direction for each of 36 cohorts
+_direction: Direction for each of 36 cohorts_
 
-hetisq: I2 
+_hetisq: I2 _
 
-clumped: TRUE means index SNV
+_clumped: TRUE means index SNV_
 
 
 ### Format clumped data for MR analysis
