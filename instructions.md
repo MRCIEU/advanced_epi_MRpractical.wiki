@@ -17,6 +17,7 @@ library(ieugwasr)
 library(dplyr)
 library(TwoSampleMR)
 library(httr)
+library(ggplot2)
 ```
 
 You can check the study characteristics like this:
@@ -133,6 +134,22 @@ The mr() function will perform each MR method for each combination of exposure-o
 
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
+```
+
+```{r}
+res <- inner_join(
+  res, 
+  clumped %>% select(cpg, cpgchr, cpgpos) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
+  mutate(cpgchr = as.numeric(gsub("chr", "", cpgchr)), fdr=p.adjust(pval, "fdr"))
+```
+
+```{r}
+ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=cpgpos, y=b)) +
+  geom_point(aes(colour=fdr < 0.05, shape=method)) +
+  facet_grid(outcome ~ cpgchr, scale="free_x", space="free_x") +
+  theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="bottom") +
+  labs(x="DNAm site location", y="MR estimate")
+ggsave("fig_mr_miami.pdf", width=10, height=5)
 ```
 
 ```{r}
