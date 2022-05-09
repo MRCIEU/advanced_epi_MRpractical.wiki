@@ -148,9 +148,9 @@ res <- inner_join(
 ```
 
 ```{r}
-ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=cpgpos, y=b)) +
+ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=position, y=b)) +
   geom_point(aes(colour=fdr < 0.05, shape=method)) +
-  facet_grid(outcome ~ cpgchr, scale="free_x", space="free_x") +
+  facet_grid(outcome ~ chromosome, scale="free_x", space="free_x") +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="bottom") +
   labs(x="DNAm site location", y="MR estimate")
 ggsave("fig_mr_miami.pdf", width=10, height=5)
