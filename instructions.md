@@ -1,12 +1,7 @@
 ---
 MR of DNAm on triglycerides
 ---
-```{r}
-library(ieugwasr)
-library(dplyr)
-library(TwoSampleMR)
-library(httr)
-```
+
 
 ## 1. Gather and organise data
 
@@ -15,6 +10,14 @@ We will perform MR analysis of DNAm on triglycerides. OpenGWAS is a resource dev
 
 1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
 
+2. Open R on the R cloud and load the required libraries for the practical.
+
+```{r}
+library(ieugwasr)
+library(dplyr)
+library(TwoSampleMR)
+library(httr)
+```
 
 You can check the study characteristics like this:
 
