@@ -43,7 +43,7 @@ res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
 clumped<-data.frame(clumped)
 ```
-You can read more about how these data are generated here.
+You can read more about how these data are generated [here:](http://fileserve.mrcieu.ac.uk/mqtl/README).
 
 The most relevant column names for this practical are:
 
