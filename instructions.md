@@ -125,8 +125,12 @@ In order to perform MR the effect of a SNP on an outcome and exposure must be ha
 ```{r}
 dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
+Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits. We can use this information to perform Mendelian randomisation.
 
-## 2. Perform basic MR analysis of each DNAm site on Triglycerides
+## 2. Perform basic MR analysis of each DNAm site on Triglycerides (DNAm --> triglycerides)
+
+The mr() function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`.
+
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
