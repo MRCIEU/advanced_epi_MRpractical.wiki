@@ -96,7 +96,14 @@ exposure_dat <- clumped %>%
 str(exposure_dat)
 ```
 
-Q1. Of the 10 probes, how many have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
+Q2a. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
+
+```{r}
+length(unique(probe))
+length(unique(exposure_dat$exposure))
+```
+
+Q2b How many probes with a mQTL have multiple mQTLs?
 
 ```{r}
 exposure_dat %>%
