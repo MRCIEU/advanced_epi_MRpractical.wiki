@@ -13,7 +13,8 @@ library(httr)
 We will perform MR analysis of DNAm on triglycerides. OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
 
 
-1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study.
+1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
+
 
 You can check the study characteristics like this:
 
