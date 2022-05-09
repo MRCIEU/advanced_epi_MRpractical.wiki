@@ -8,9 +8,9 @@ MR of DNAm on triglycerides
 We will perform MR analysis of DNAm on triglycerides. OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
 
 
-1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
+Q1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
 
-2. Open R on the R cloud and load the required libraries for the practical.
+Open R on the R cloud and load the required libraries for the practical.
 
 ```{r}
 library(ieugwasr)
@@ -43,7 +43,6 @@ res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
 clumped<-data.frame(clumped)
 ```
-You can read more about how these data are generated [here](http://fileserve.mrcieu.ac.uk/mqtl/README).
 
 The most relevant column names for this practical are:
 
@@ -77,6 +76,8 @@ _clumped: TRUE means index SNV_
 
 
 ### Format clumped data for MR analysis
+In this practical we are going to use DNAm as exposure.
+
 ```
 exposure_dat <- clumped %>%
   ungroup() %>%
