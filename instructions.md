@@ -18,6 +18,7 @@ library(dplyr)
 library(TwoSampleMR)
 library(httr)
 library(ggplot2)
+library(meffil)
 ```
 
 You can check the study characteristics like this:
@@ -42,7 +43,9 @@ query <- list(
 )
 res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
-clumped<-data.frame(clumped)
+y<-meffil.get.features("450k")
+m<-match(clumped$cpg,y$name)
+clumped<-data.frame(clumped,y[m,c("snpchr","snppos")])
 ```
 
 The most relevant column names for this practical are:
@@ -139,7 +142,7 @@ res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```{r}
 res <- inner_join(
   res, 
-  clumped %>% select(cpg, cpgchr, cpgpos) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
+  clumped %>% select(cpg, snppos,snpchr) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
   mutate(cpgchr = as.numeric(gsub("chr", "", cpgchr)), fdr=p.adjust(pval, "fdr"))
 ```
 
