@@ -14,11 +14,12 @@ Open R on the R cloud and load the required libraries for the practical.
 
 ```{r}
 library(ieugwasr)
-library(dplyr)
 library(TwoSampleMR)
 library(httr)
 library(ggplot2)
 library(meffil)
+library(dplyr)
+
 ```
 
 You can check the study characteristics like this:
@@ -112,9 +113,9 @@ Q2b. How many probes with a mQTL have multiple mQTLs?
 ```{r}
 exposure_dat %>%
   group_by(exposure) %>%
-  summarise(n_mqtl=n()) %>%
+  dplyr::summarise(n_mqtl=n()) %>%
   group_by(n_mqtl) %>%
-  summarise(number_probes=n())
+  dplyr::summarise(number_probes=n())
 ```
 
 ### Extract mQTL variants from Triglycerides GWAS
@@ -142,8 +143,8 @@ res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```{r}
 res <- inner_join(
   res, 
-  clumped %>% select(cpg, snppos,snpchr) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
-  mutate(cpgchr = as.numeric(gsub("chr", "", cpgchr)), fdr=p.adjust(pval, "fdr"))
+  clumped %>% select(cpg, position,chromosome) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
+  mutate(cpgchr = as.numeric(gsub("chr", "", chromosome)), fdr=p.adjust(pval, "fdr"))
 ```
 
 ```{r}
