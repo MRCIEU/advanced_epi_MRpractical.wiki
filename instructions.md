@@ -103,7 +103,7 @@ length(unique(probe))
 length(unique(exposure_dat$exposure))
 ```
 
-Q2b How many probes with a mQTL have multiple mQTLs?
+Q2b. How many probes with a mQTL have multiple mQTLs?
 
 ```{r}
 exposure_dat %>%
@@ -120,6 +120,7 @@ outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
   
 ```
 ### Harmonise exposure and outcome data
+In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
 
 ```{r}
 dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
