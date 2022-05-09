@@ -49,18 +49,31 @@ The most relevant column names for this practical are:
 COLUMN NAMES
 
 cpg=450k cpg
+
 snp={CHR}:{POS}:{SNP/INDEL} (positions are on build 37, A,C,T,G alleles are coded as SNPs)
+
 beta_a1: Regression coefficient of allele 1 from fixed effects meta analysis
+
 se: Standard error fixed effects meta analysis
+
 pval: Pvalue fixed effects meta analysis
+
 samplesize: Samplesize used in fixed effects meta analysis
+
 a1: Effect allele
+
 a2: Non effect allele
+
 freq_a1: Effect allele frequency
+
 cistrans: cis=1, Cis: Distance between SNP-CpG <1 MB
+
 num_studies: Number of studies used in fixed effects meta analysis
+
 direction: Direction for each of 36 cohorts
+
 hetisq: I2 
+
 clumped: TRUE means index SNV
 
 
