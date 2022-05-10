@@ -220,3 +220,8 @@ comparison <- res2 %>%
   })
 str(comparison)
 ```
+Q. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio?
+
+```{r}
+sum(comparison$minpval > comparison$ivwpval)
+```
