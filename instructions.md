@@ -178,19 +178,19 @@ ggsave("fig_mr_miami.pdf", width=10, height=5)
 
 ## 3. Test if MR analyses support causal influence of DNAm on triglycerides
 
-The MR results indicate that the FEV1 EWAS is capturing DNAm sites that are genetically influenced by genetic factors that also influence FEV1. One model is that there is a causal path (vertical pleiotropy) 
+The MR results indicate that some of the DNAm sites that are genetically influenced by genetic factors also influence triglycerides. One model is that there is a causal path (vertical pleiotropy).
 
 ```
-G -> DNAm -> FEV1
+Genotype -> DNAm -> Triglycerides
 ```
 
 Another model is horizontal pleiotropy
 
 ```
-DNAm <- G -> FEV1
+DNAm <- Genotype -> triglycerides
 ```
 
-Under the vertical pleiotropy model, we would expect that the effect estimates of DNAm on FEV1 are consistent when estimated using different instruments for DNAm. Many of the DNAm sites do have multiple independent instruments, so we can try to perform this analysis.
+Under the vertical pleiotropy model, we would expect that the effect estimates of DNAm on triglycerides are consistent when estimated using different instruments for DNAm. Many of the DNAm sites do have multiple independent instruments, so we can try to perform this analysis.
 
-We will formulate the analysis by hypothesising that the IVW association for `DNAm -> FEV1` is substantially stronger when combined across all instruments, than if we use any one instrument alone
+We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
 
