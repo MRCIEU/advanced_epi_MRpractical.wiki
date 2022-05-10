@@ -193,9 +193,16 @@ DNAm <- Genotype -> triglycerides
 Under the vertical pleiotropy model, we would expect that the effect estimates of DNAm on triglycerides are consistent when estimated using different instruments for DNAm. Many of the DNAm sites do have multiple independent instruments, so we can try to perform this analysis.
 
 We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
+ 
+First we perform 2 sample MR on each SNP individually.
 
 ```{r, message=FALSE}
 res2 <- mr_singlesnp(dat, all_method="mr_ivw")
+```
+
+Next we want to compare the MR estimates eg compare MR estimates from one instrument vs all instruments.
+
+```{r}
 mcpg <- filter(res2, grepl("All", SNP))$exposure %>% unique
 comparison <- res2 %>% 
   filter(exposure %in% mcpg) %>%
@@ -212,4 +219,4 @@ comparison <- res2 %>%
     inner_join(t1, t2, by="exposure")
   })
 str(comparison)
-
+```
