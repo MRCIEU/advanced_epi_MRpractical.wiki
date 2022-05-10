@@ -135,6 +135,7 @@ exposure_dat %>%
 ```
 
 ### Extract mQTL variants from Triglycerides GWAS
+We are now going to extract the mQTL variants from the GWAS.
 
 ```{r}
 outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
