@@ -229,7 +229,7 @@ sum(comparison$minpval > comparison$ivwpval)
 
 The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalisation of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides.
 
-Determine list of DNAm-SNP sets to perform colocalisation on.
+Determine list of DNAm-SNP sets to perform colocalisation on. The command below will i) grep all rsids from the SNP column ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
 
 ```{r}
 tocoloc <- res2 %>%
