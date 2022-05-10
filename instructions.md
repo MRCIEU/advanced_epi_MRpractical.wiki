@@ -158,6 +158,7 @@ The `mr()` function will perform each MR method for each combination of exposure
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
+We are now going to merge the mr results with the cpg annotations.
 
 ```{r}
 res <- inner_join(
