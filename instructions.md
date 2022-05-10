@@ -172,12 +172,21 @@ ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")),
 ggsave("fig_mr_miami.pdf", width=10, height=5)
 ```
 
-```{r}
-#load("/user/home/epzjlm/scratch/database_files/snps.rdata")
-#snp_1kg<-out_df2
-#m <- match(clumped$snp, snp_1kg$name)
-#clumped$rsid <- NA
-#table(clumped$snp == snp_1kg$name[m])
-#clumped$rsid[!is.na(m)] <- na.exclude(snp_1kg$rsid[m])
+## 3. Test if MR analyses support causal influence of DNAm on triglycerides
+
+The MR results indicate that the FEV1 EWAS is capturing DNAm sites that are genetically influenced by genetic factors that also influence FEV1. One model is that there is a causal path (vertical pleiotropy) 
 
 ```
+G -> DNAm -> FEV1
+```
+
+Another model is horizontal pleiotropy
+
+```
+DNAm <- G -> FEV1
+```
+
+Under the vertical pleiotropy model, we would expect that the effect estimates of DNAm on FEV1 are consistent when estimated using different instruments for DNAm. Many of the DNAm sites do have multiple independent instruments, so we can try to perform this analysis.
+
+We will formulate the analysis by hypothesising that the IVW association for `DNAm -> FEV1` is substantially stronger when combined across all instruments, than if we use any one instrument alone
+
