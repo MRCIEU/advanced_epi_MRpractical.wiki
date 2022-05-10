@@ -26,6 +26,8 @@ library(httr)
 library(ggplot2)
 library(meffil)
 library(dplyr)
+library(tidyr)
+library(coloc)
 
 ```
 
