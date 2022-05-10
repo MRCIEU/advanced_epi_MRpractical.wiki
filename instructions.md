@@ -273,8 +273,8 @@ colocres <- lapply(1:nrow(tocoloc), function(i)
   a <- subset(cpgregions, cpg == CPG)
   CHR <- subset(a, rsid == RSID)$snpchr
   POS <- subset(a, rsid == RSID)$snppos
-  region <- paste0(CHR, ":", POS-100000, "-", POS+100000)
-  a <- subset(a, snpchr==CHR & snppos > (POS-100000) & snppos < (POS+100000))
+  region <- paste0(CHR, ":", POS-1000000, "-", POS+1000000)
+  a <- subset(a, snpchr==CHR & snppos > (POS-1000000) & snppos < (POS+1000000))
   if(nrow(a) < 10)
   {
     return(NULL)
