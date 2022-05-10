@@ -194,3 +194,22 @@ Under the vertical pleiotropy model, we would expect that the effect estimates o
 
 We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
 
+```{r, message=FALSE}
+res2 <- mr_singlesnp(dat, all_method="mr_ivw")
+mcpg <- filter(res2, grepl("All", SNP))$exposure %>% unique
+comparison <- res2 %>% 
+  filter(exposure %in% mcpg) %>%
+  filter(!is.na(p)) %>%
+  group_by(exposure, outcome) %>%
+  do({
+    x <- .
+    t1 <- x %>% 
+      filter(!grepl("All", SNP)) %>%
+      {tibble(exposure=.$exposure[1], minpval=min(.$p), n=nrow(.))}
+    t2 <- x %>%
+      filter(grepl("All", SNP)) %>%
+      {tibble(exposure=.$exposure[1], ivwpval=.$p[1])}
+    inner_join(t1, t2, by="exposure")
+  })
+str(comparison)
+
