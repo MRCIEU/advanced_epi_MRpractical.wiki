@@ -239,7 +239,7 @@ tocoloc <- res2 %>%
 save(tocoloc, file="tocoloc.rdata")
 ```
 
-Obtain regional mQTL genetic effects from GoDMC API
+We now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalisation you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
 
 ```{r}
 o <- lapply(unique(tocoloc$exposure), function(cpg)
@@ -249,7 +249,7 @@ o <- lapply(unique(tocoloc$exposure), function(cpg)
   })
 ```
 
-Organise regional data
+After extracting these data from API we now need to reformat it for the colocalisation analysis. We will extract SNP chromosome and position from the SNP identifier. 
 
 ```{r}
 cpgregions <- o %>% bind_rows() %>%
@@ -261,7 +261,7 @@ cpgregions <- o %>% bind_rows() %>%
 str(cpgregions)
 ```
 
-Perform colocalisation for each DNAm-SNP set that associated with FEV1 GWAS
+Perform colocalisation for each DNAm-SNP set that associated with triglycerides GWAS
 
 ```{r, message=FALSE, echo=FALSE}
 colocres <- lapply(1:nrow(tocoloc), function(i)
