@@ -44,8 +44,10 @@ query <- list(
 )
 res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
-
+```
 To add cpg annotations eg. chromosome and position you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations).
+
+```{r}
 y<-meffil.get.features("450k")
 m<-match(clumped$cpg,y$name)
 clumped<-data.frame(clumped,y[m,c("chromosome","position")])
