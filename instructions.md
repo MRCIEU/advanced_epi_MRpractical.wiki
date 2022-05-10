@@ -5,7 +5,15 @@ MR of DNAm on triglycerides
 
 ## 1. Gather and organise data
 
-We will perform MR analysis of DNAm on triglycerides. OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
+We will perform MR analysis of DNAm on triglycerides. The workflow for performing MR is as follows:
+1. Select instruments for the exposure (DNAm)
+2. Extract the instruments from OpenGWAS
+3. Harmonise the effect sizes for the instruments on the exposures and the outcomes to be each for the same reference allele.
+4. Perform analysis
+
+
+
+OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
 
 
 Q1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
