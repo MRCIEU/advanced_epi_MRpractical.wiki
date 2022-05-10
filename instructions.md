@@ -84,7 +84,7 @@ _hetisq: I2_
 _clumped: TRUE means index SNV_
 
 
-### a. Format clumped data for MR analysis
+### b. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
 
 We need to get the data in the right format and add cpg annotations.
