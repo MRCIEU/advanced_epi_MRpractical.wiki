@@ -225,3 +225,91 @@ Q. Please check `comparison`. In how many instances is the IVW association is st
 ```{r}
 sum(comparison$minpval > comparison$ivwpval)
 ```
+## 4. Colocalisation (Optional)
+
+The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalisation of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides.
+
+Determine list of DNAm-SNP sets to perform colocalisation on.
+
+```{r}
+tocoloc <- res2 %>%
+  filter(!grepl("All", SNP)) %>%
+  mutate(fdr = p.adjust(p, "fdr")) %>%
+  filter(fdr < 0.05)
+save(tocoloc, file="tocoloc.rdata")
+```
+
+Obtain regional mQTL genetic effects from GoDMC API
+
+```{r}
+o <- lapply(unique(tocoloc$exposure), function(cpg)
+  {
+    o <- POST("http://api.godmc.org.uk/v0.1/query", body = list(cpgs=cpg), encode = "json")
+    content(o) %>% lapply(., as_tibble) %>% bind_rows
+  })
+```
+
+Organise regional data
+
+```{r}
+cpgregions <- o %>% bind_rows() %>%
+  separate(name, into=c("snpchr", "snppos", "snptype"), sep=":") %>%
+  mutate(
+    snpchr=as.numeric(gsub("chr", "", snpchr)),
+    snppos=as.numeric(snppos)
+  )
+str(cpgregions)
+```
+
+Perform colocalisation for each DNAm-SNP set that associated with FEV1 GWAS
+
+```{r, message=FALSE, echo=FALSE}
+colocres <- lapply(1:nrow(tocoloc), function(i)
+{
+  CPG <- tocoloc$exposure[i]
+  RSID <- tocoloc$SNP[i]
+  a <- subset(cpgregions, cpg == CPG)
+  CHR <- subset(a, rsid == RSID)$snpchr
+  POS <- subset(a, rsid == RSID)$snppos
+  region <- paste0(CHR, ":", POS-100000, "-", POS+100000)
+  a <- subset(a, snpchr==CHR & snppos > (POS-100000) & snppos < (POS+100000))
+  if(nrow(a) < 10)
+  {
+    return(NULL)
+  }
+  out <- suppressMessages(extract_outcome_data(a$rsid, tocoloc$id.outcome[i]))
+  aexp <- format_data(a, snp_col="rsid", beta_col="beta_a1", se_col="se", effect_allele_col = "a1", other_allele_col = "a2", samplesize_col = "samplesize", phenotype_col = "cpg", eaf_col = "freq_a1")
+  colocdat <- suppressMessages(harmonise_data(aexp, out, action=1))
+  if(nrow(colocdat) < 10)
+  {
+    return(NULL)
+  }
+  d1 <- list(beta=colocdat$beta.exposure, varbeta=colocdat$se.exposure^2, type="quant", N=colocdat$samplesize.exposure, sdY=1, snp=colocdat$SNP, pvalues=colocdat$pval.exposure)
+  d2 <- list(beta=colocdat$beta.outcome, varbeta=colocdat$se.outcome^2, type="quant", N=colocdat$samplesize.outcome, sdY=1, snp=colocdat$SNP, pvalues=colocdat$pval.outcome)
+  maf <- colocdat$eaf.exposure
+  maf[maf > 0.5] <- 1 - maf[maf > 0.5]
+  sink("/dev/null")
+  cr <- suppressMessages(suppressWarnings(coloc.abf(d1, d2, MAF=maf)))
+  sink()
+  x <- tibble(rsid=RSID, cpg=CPG, chr=CHR, pos=POS, outcome=tocoloc$outcome[i], h4=cr$summary['PP.H4.abf'])
+  return(x)
+}) %>% bind_rows()
+```
+
+Distribution of P(H4)
+
+```{r}
+ggplot(colocres, aes(x=h4)) + geom_histogram() +
+  facet_grid(. ~ outcome) +
+  labs(x="Coloc P(H4)")
+ggsave("fig_coloc.pdf")
+```
+
+How many colocalise at p(h4) > 0.8?
+
+```{r}
+table(colocres$h4 > 0.8, colocres$outcome)
+```
+
+
+
