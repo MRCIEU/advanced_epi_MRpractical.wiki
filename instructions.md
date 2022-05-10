@@ -118,14 +118,14 @@ exposure_dat <- clumped %>%
 str(exposure_dat)
 ```
 
-Q2a. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
+Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
 
 ```{r}
 length(unique(probe))
 length(unique(exposure_dat$exposure))
 ```
 
-Q2b. How many probes with a mQTL have multiple mQTLs?
+Q3. How many probes with a mQTL have multiple mQTLs?
 
 ```{r}
 exposure_dat %>%
@@ -142,7 +142,7 @@ We are now going to extract the mQTL variants from the GWAS.
 outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
   
 ```
-Q2c. How many mQTL variants have you extracted from the triglycerides GWAS?
+Q4. How many mQTL variants have you extracted from the triglycerides GWAS?
 
 ### d. Harmonise exposure and outcome data
 In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
@@ -159,7 +159,7 @@ The `mr()` function will perform each MR method for each combination of exposure
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
-We are now going to merge the mr results with the cpg annotations and adjust for multiple testing.
+We are now going to merge the MR results with the cpg annotations and adjust for multiple testing.
 
 ```{r}
 res <- inner_join(
@@ -167,6 +167,8 @@ res <- inner_join(
   clumped %>% select(cpg, position,chromosome) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
   mutate(cpgchr = as.numeric(gsub("chr", "", chromosome)), fdr=p.adjust(pval, "fdr"))
 ```
+
+We are now going to plot the MR estimates in a miamiplot.
 
 ```{r}
 ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=position, y=b)) +
@@ -200,7 +202,7 @@ First we perform 2 sample MR on each SNP individually. This will give the wald r
 ```{r}
 res2 <- mr_singlesnp(dat, all_method="mr_ivw")
 ```
-Q. Please check res2. Are there any probes with multiple SNPs where both single snp estimates are strong?
+Q5. Please check `res2`. Are there any probes with multiple SNPs where both single SNP estimates are strong?
 
 Next we want to compare the MR estimates eg compare MR estimates from one instrument vs all instruments.
 
@@ -222,7 +224,7 @@ comparison <- res2 %>%
   })
 str(comparison)
 ```
-Q. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio? What does this tell you?
+Q6. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio? What does this tell you?
 
 ```{r}
 sum(comparison$minpval > comparison$ivwpval)
