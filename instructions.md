@@ -195,11 +195,12 @@ Under the vertical pleiotropy model, we would expect that the effect estimates o
 
 We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
  
-First we perform 2 sample MR on each SNP individually. This will give the wald ratio and inverse variance weighted estimate.
+First we perform 2 sample MR on each SNP individually. This will give the wald ratio for each SNP and inverse variance weighted estimate.
 
 ```{r}
 res2 <- mr_singlesnp(dat, all_method="mr_ivw")
 ```
+Q. Please check res2. Are there any probes with multiple SNPs where both single snp estimates are strong?
 
 Next we want to compare the MR estimates eg compare MR estimates from one instrument vs all instruments.
 
