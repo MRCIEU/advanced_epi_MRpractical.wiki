@@ -9,7 +9,7 @@ We will perform MR analysis of DNAm on triglycerides. The workflow for performin
 1. Select instruments for the exposure (DNAm)
 2. Extract the instruments from OpenGWAS
 3. Harmonise the effect sizes for the instruments on the exposures and the outcomes to be each for the same reference allele.
-4. Perform analysis
+4. Perform MR analysis
 
 
 
