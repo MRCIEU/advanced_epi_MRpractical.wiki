@@ -84,7 +84,7 @@ _hetisq: I2_
 _clumped: TRUE means index SNV_
 
 
-### b. Format clumped data for MR analysis
+### a. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
 
 We need to get the data in the right format and add cpg annotations.
@@ -133,7 +133,7 @@ exposure_dat %>%
   dplyr::summarise(number_probes=n())
 ```
 
-### b. Extract mQTL variants from Triglycerides GWAS
+### c. Extract mQTL variants from Triglycerides GWAS
 We are now going to extract the mQTL variants from the GWAS.
 
 ```{r}
@@ -142,7 +142,7 @@ outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
 ```
 Q2c. How many mQTL variants have you extracted from the triglycerides GWAS?
 
-### c. Harmonise exposure and outcome data
+### d. Harmonise exposure and outcome data
 In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
 
 ```{r}
