@@ -17,7 +17,7 @@ OpenGWAS is a resource developed at the MRC IEU. This resource is a manually cur
 
 Q1. Go to [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) and look for triglycerides studies. We are going to use triglycerides from GLGC. Write down the GWAS ID for this study. What is the sample size of this study?
 
-Open R on the R cloud and load the required libraries for the practical.
+Open RStudio Cloud and load the required libraries for the practical.
 
 ```{r}
 library(ieugwasr)
