@@ -54,7 +54,7 @@ query <- list(
 res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_tibble) %>% bind_rows
 ```
-Q2. What does the term effect allele mean? What is the effect allele and effect size of the cg24032190 mQTL? See below for descriptions of the columns of the GoDMC data.
+Q2. What does the term effect allele mean? What is the effect allele and effect size of the rs76131938-cg24032190 mQTL? See below for descriptions of the columns of the GoDMC data.
 
 The most relevant column names for this practical are:
 
@@ -86,6 +86,9 @@ _hetisq: I2_
 
 _clumped: TRUE means index SNV_
 
+```{r}
+clumped[which(clumped$cpg%in%c("cg24032190")),]
+```
 
 ### b. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
