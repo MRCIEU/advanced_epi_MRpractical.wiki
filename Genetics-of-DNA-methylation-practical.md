@@ -96,9 +96,9 @@ clumped[which(clumped$cpg%in%c("cg24032190")),]
 ### b. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
 
-We need to get the data in the right format and add cpg annotations e.g. chromosome and position.
+We need to get the data in the right format and add cpg annotations e.g. chromosome and position for the cpgs.
 
-To add cpg annotations you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations).
+To add cpg annotations you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations) using the commands below.
 
 ```{r}
 y<-meffil.get.features("450k")
