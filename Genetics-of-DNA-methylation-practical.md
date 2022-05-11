@@ -86,6 +86,9 @@ _hetisq: I2_
 
 _clumped: TRUE means index SNV_
 
+
+You can address the question by using the following command.
+
 ```{r}
 clumped[which(clumped$cpg%in%c("cg24032190")),]
 ```
@@ -93,16 +96,16 @@ clumped[which(clumped$cpg%in%c("cg24032190")),]
 ### b. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
 
-We need to get the data in the right format and add cpg annotations.
+We need to get the data in the right format and add cpg annotations e.g. chromosome and position.
 
-To add cpg annotations eg. chromosome and position you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations).
+To add cpg annotations you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations).
 
 ```{r}
 y<-meffil.get.features("450k")
 m<-match(clumped$cpg,y$name)
 clumped<-data.frame(clumped,y[m,c("chromosome","position")])
 ``` 
-We now reformat data for TwoSample MR.
+We are now going to reformat data for the MR analysis. We use the [TwoSampleMR package](https://mrcieu.github.io/TwoSampleMR/) for the MR analysis.
 
 ```
 exposure_dat <- clumped %>%
