@@ -52,8 +52,9 @@ query <- list(
     clumped = 1
 )
 res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
-clumped<-content(res) %>% lapply(., as_data_frame) %>% bind_rows
+clumped<-content(res) %>% lapply(., as_tibble) %>% bind_rows
 ```
+Q. What does the term effect allele mean? What is the effect allele and effect size of the cg24032190 mQTL? See below for descriptions of the columns of the GoDMC data.
 
 The most relevant column names for this practical are:
 
