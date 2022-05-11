@@ -3,10 +3,10 @@ Mendelian Randomization analysis of DNAm on triglycerides
 ---
 
 We will perform Mendelian Randomization (MR) analysis of DNAm on triglycerides. The workflow for performing MR is as follows:
-1. Select instruments for the exposure (DNAm)
-2. Extract the instruments from OpenGWAS
-3. Harmonise the effect sizes for the instruments on the exposures and the outcomes to be each for the same reference allele.
-4. Perform MR analysis
+1. Select instruments for the exposure (DNAm) and extract the instruments from OpenGWAS.
+2. Perform basic MR analysis of each DNAm site on Triglycerides.
+3. Test if MR analyses support causal influence of DNAm on triglycerides.
+4. Perform colocalization analysis
 
 ## 1. Gather and organise data
 
@@ -239,11 +239,11 @@ Q6. Please check `comparison`. In how many instances is the IVW association is s
 ```{r}
 sum(comparison$minpval > comparison$ivwpval)
 ```
-## 4. Colocalisation (Optional)
+## 4. Colocalization (Optional)
 
-The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalisation of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides.
+The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalization of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides.
 
-Determine list of DNAm-SNP sets to perform colocalisation on. The command below will i) grep all rsids from the SNP column ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
+Determine list of DNAm-SNP sets to perform colocalization on. The command below will i) grep all rsids from the SNP column ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
 
 ```{r}
 tocoloc <- res2 %>%
@@ -253,7 +253,7 @@ tocoloc <- res2 %>%
 save(tocoloc, file="tocoloc.rdata")
 ```
 
-We now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalisation you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
+We now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalization you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
 
 ```{r}
 o <- lapply(unique(tocoloc$exposure), function(cpg)
@@ -263,7 +263,7 @@ o <- lapply(unique(tocoloc$exposure), function(cpg)
   })
 ```
 
-After extracting these data from API we now need to reformat it for the colocalisation analysis. We will extract SNP chromosome and position from the SNP identifier. 
+After extracting these data from API we now need to reformat it for the colocalization analysis. We will extract SNP chromosome and position from the SNP identifier. 
 
 ```{r}
 cpgregions <- o %>% bind_rows() %>%
@@ -275,7 +275,7 @@ cpgregions <- o %>% bind_rows() %>%
 str(cpgregions)
 ```
 
-Perform colocalisation for each DNAm-SNP set that associated with triglycerides GWAS
+Perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS
 
 ```{r, message=FALSE, echo=FALSE}
 colocres <- lapply(1:nrow(tocoloc), function(i)
@@ -319,7 +319,7 @@ ggplot(colocres, aes(x=h4)) + geom_histogram() +
 ggsave("fig_coloc.pdf")
 ```
 
-How many colocalise at p(h4) > 0.8?
+How many colocalize at p(h4) > 0.8?
 
 ```{r}
 table(colocres$h4 > 0.8, colocres$outcome)
