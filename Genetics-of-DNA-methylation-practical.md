@@ -249,17 +249,17 @@ sum(comparison$minpval > comparison$ivwpval)
 
 The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalization of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides. Genetic colocalization analysis will evaluate  the extent to which a mQTL SNP and a GWA SNP were due to shared genetic factors (and not, for example, LD between independent causal variants). If you find evidence of colocalization then a causal effect of genotype with DNA methylation on triglycerides as a consequence of linkage disequilibrium will be excluded.
 
-Colocalization will test 5 different hypotheses:
+_Colocalization will test 5 different hypotheses:_
 
-H0: neither trait (triglycerides and DNAm) has a genetic association in the region
+_H0: neither trait (triglycerides and DNAm) has a genetic association in the region_
 
-H1: only trait 1 has a genetic association in the region.
+_H1: only trait 1 has a genetic association in the region._
 
-H2: only trait 2 has a genetic association in the region.
+_H2: only trait 2 has a genetic association in the region._
 
-H3: both traits are associated, but with different causal variants.
+_H3: both traits are associated, but with different causal variants._
 
-H4: both traits are associated, and share a single causal variant.
+_H4: both traits are associated, and share a single causal variant._
 
 For each of the hypothesis coloc will give you a probability. The H4 probability will give you evidence for colocalization as both traits share a single variant. We will consider a H4 probability above 0.8 as evidence of colocalization.
 
