@@ -176,12 +176,12 @@ res <- inner_join(
   mutate(cpgchr = as.numeric(gsub("chr", "", chromosome)), fdr=p.adjust(pval, "fdr"))
 ```
 
-We are now going to plot the MR estimates in a miamiplot. The x-axis represents the cpg position whereas the y-axis represents the MR estimates (betas). 
+We are now going to plot the MR estimates in a miamiplot. The x-axis represents the cpg position (chromosomes are shown at the top) whereas the y-axis represents the MR estimates (betas). 
 
 ```{r}
 ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=position, y=b)) +
   geom_point(aes(b, colour=fdr < 0.05, shape=method)) +
-  facet_grid(outcome ~ chromosome, scale="free_x", space="free_x") +
+  facet_grid(outcome ~ cpgchr, scale="free_x", space="free_x") +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="bottom") +
   labs(x="DNAm site location", y="MR estimate")
 ggsave("fig_mr_miami.pdf", width=10, height=5)
@@ -191,13 +191,15 @@ Q5. How many mr associations show a FDR<0.05?
 
 ## 3. Test if MR analyses support causal influence of DNAm on triglycerides
 
-The MR results indicate that some of the DNAm sites that are genetically influenced by genetic factors also influence triglycerides. One model is that there is a causal path (vertical pleiotropy).
+The MR results indicate that some of the DNAm sites that are genetically influenced by genetic factors also influence triglycerides.
+
+One model is that there is a causal path (vertical pleiotropy) eg a causal relationship where the DNAm level is on the pathway from genetic variant to trait.
 
 ```
 Genotype -> DNAm -> Triglycerides
 ```
 
-Another model is horizontal pleiotropy
+Another model is horizontal pleiotropy eg. a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways.
 
 ```
 DNAm <- Genotype -> triglycerides
@@ -207,7 +209,7 @@ Under the vertical pleiotropy model, we would expect that the effect estimates o
 
 We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
  
-First we perform 2 sample MR on each SNP individually. This will give the wald ratio for each SNP and inverse variance weighted estimate.
+First we perform 2 sample MR on each SNP individually. This will give the `wald ratio` for each SNP and `inverse variance weighted` estimates across all instruments.
 
 ```{r}
 res2 <- mr_singlesnp(dat, all_method="mr_ivw")
