@@ -122,7 +122,7 @@ exposure_dat <- clumped %>%
     samplesize_col="samplesize",
     eaf="freq_a1"
   )}
-str(exposure_dat)
+head(exposure_dat)
 ```
 
 Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
