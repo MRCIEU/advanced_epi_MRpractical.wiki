@@ -296,7 +296,7 @@ cpgregions <- o %>% bind_rows() %>%
 head(cpgregions)
 ```
 
-Perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS.
+We perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS. For each region we will select SNPs that are in a 1 Mb region around the index SNP. We will only conduct colocalization if we have mQTL estimates on 10 or more SNPs.
 
 ```{r, message=FALSE, echo=FALSE}
 colocres <- lapply(1:nrow(tocoloc), function(i)
@@ -331,7 +331,7 @@ colocres <- lapply(1:nrow(tocoloc), function(i)
 }) %>% bind_rows()
 ```
 
-Distribution of P(H4)
+We are now going to check the distribution of P(H4)
 
 ```{r}
 ggplot(colocres, aes(x=h4)) + geom_histogram() +
@@ -340,7 +340,7 @@ ggplot(colocres, aes(x=h4)) + geom_histogram() +
 ggsave("fig_coloc.pdf")
 ```
 
-How many colocalize at p(h4) > 0.8?
+Q10. How many of the 5 regions colocalize at p(h4) > 0.8? Some regions might be missing due to the low number of SNPs.
 
 ```{r}
 table(colocres$h4 > 0.8, colocres$outcome)
