@@ -1,8 +1,8 @@
 ---
-MR of DNAm on triglycerides
+Mendelian Randomization analysis of DNAm on triglycerides
 ---
 
-We will perform MR analysis of DNAm on triglycerides. The workflow for performing MR is as follows:
+We will perform Mendelian Randomization (MR) analysis of DNAm on triglycerides. The workflow for performing MR is as follows:
 1. Select instruments for the exposure (DNAm)
 2. Extract the instruments from OpenGWAS
 3. Harmonise the effect sizes for the instruments on the exposures and the outcomes to be each for the same reference allele.
