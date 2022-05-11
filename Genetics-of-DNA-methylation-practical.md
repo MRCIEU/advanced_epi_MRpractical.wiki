@@ -167,7 +167,7 @@ The `mr()` function will perform each MR method for each combination of exposure
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
-We are now going to merge the MR results with the cpg annotations and adjust for multiple testing.
+We are now going to merge the MR results with the cpg annotations and adjust the results for multiple testing and format the cpg chromosome column.
 
 ```{r}
 res <- inner_join(
@@ -176,16 +176,18 @@ res <- inner_join(
   mutate(cpgchr = as.numeric(gsub("chr", "", chromosome)), fdr=p.adjust(pval, "fdr"))
 ```
 
-We are now going to plot the MR estimates in a miamiplot.
+We are now going to plot the MR estimates in a miamiplot. The x-axis represents the cpg position whereas the y-axis represents the MR estimates (betas). 
 
 ```{r}
 ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=position, y=b)) +
-  geom_point(aes(colour=fdr < 0.05, shape=method)) +
+  geom_point(aes(b, colour=fdr < 0.05, shape=method)) +
   facet_grid(outcome ~ chromosome, scale="free_x", space="free_x") +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="bottom") +
   labs(x="DNAm site location", y="MR estimate")
 ggsave("fig_mr_miami.pdf", width=10, height=5)
 ```
+
+Q5. How many mr associations show a FDR<0.05?
 
 ## 3. Test if MR analyses support causal influence of DNAm on triglycerides
 
