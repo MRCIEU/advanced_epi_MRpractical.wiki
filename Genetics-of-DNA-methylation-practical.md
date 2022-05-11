@@ -105,7 +105,7 @@ y<-meffil.get.features("450k")
 m<-match(clumped$cpg,y$name)
 clumped<-data.frame(clumped,y[m,c("chromosome","position")])
 ``` 
-We are now going to reformat data for the MR analysis. We use the [TwoSampleMR package](https://mrcieu.github.io/TwoSampleMR/) for the MR analysis.
+We are now going to reformat data for the MR analysis. We use the [TwoSampleMR package](https://mrcieu.github.io/TwoSampleMR/) for the MR analysis. You need to indicate which columns in the `clumped` mQTL data represent `rsid`,`beta`,`se`,`pval`,`eaf`, `effect allele` and `other allele`.
 
 ```
 exposure_dat <- clumped %>%
