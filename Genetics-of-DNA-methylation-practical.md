@@ -37,7 +37,7 @@ You can check the study characteristics like this:
 gwasinfo("ieu-a-302")
 ```
 
-In this practical we are going to look at a subset of 10 probes.
+In this practical we are going to look at a subset of 14 probes.
 
 ```{r}
 probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg00574958","cg17058475","cg06500161","cg09737197","cg01082498","cg22171829","cg10192877","cg11024682","cg27243685")
@@ -125,7 +125,7 @@ exposure_dat <- clumped %>%
 head(exposure_dat)
 ```
 
-Q3. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
+Q3. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. 
 
 ```{r}
 length(unique(probe))
@@ -150,7 +150,7 @@ We are now going to extract the 17 mQTL variants from the triglycerides GWAS usi
 outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
   
 ```
-Q4. How many mQTL variants have you extracted from the triglycerides GWAS?
+Q5. How many variants have you extracted from the triglycerides GWAS?
 
 ### d. Harmonise exposure and outcome data
 In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
@@ -187,7 +187,7 @@ ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")),
 ggsave("fig_mr_miami.pdf", width=10, height=5)
 ```
 
-Q5. How many mr associations show a FDR<0.05?
+Q6. How many MR associations show a FDR<0.05?
 
 ## 3. Test if MR analyses support causal influence of DNAm on triglycerides
 
@@ -214,7 +214,11 @@ First we perform 2 sample MR on each SNP individually. This will give the `wald 
 ```{r}
 res2 <- mr_singlesnp(dat, all_method="mr_ivw")
 ```
-Q5. Please check `res2`. Are there any probes with multiple SNPs where both single SNP estimates are strong?
+Q7. Please check `res2`. Are there any probes with multiple SNPs where both single SNP estimates are strong and have the same direction of effect?
+```{r}
+res2[which(res2$p<0.05),]
+```
+
 
 Next we want to compare the MR estimates eg compare MR estimates from one instrument vs all instruments.
 
@@ -236,14 +240,24 @@ comparison <- res2 %>%
   })
 str(comparison)
 ```
-Q6. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio? What does this tell you?
+Q8. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio? What does this tell you?
 
 ```{r}
 sum(comparison$minpval > comparison$ivwpval)
 ```
-## 4. Colocalization (Optional)
+## 4. Genetic colocalization (Optional)
 
-The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalization of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides.
+The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalization of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides. Genetic colocalization analysis will evaluate  the extent to which a mQTL SNP and a GWA SNP were due to shared genetic factors (and not, for example, LD between independent causal variants). If you find evidence of colocalization then a causal effect of genotype with DNA methylation on triglycerides as a consequence of linkage disequilibrium will be excluded.
+
+Colocalization will test 5 different hypotheses:
+
+H0: neither trait (triglycerides and DNAm) has a genetic association in the region
+H1: only trait 1 has a genetic association in the region.
+H2: only trait 2 has a genetic association in the region.
+H3: both traits are associated, but with different causal variants
+H4: both traits are associated, and share a single causal variant
+
+For each of the hypothesis coloc will give you a probability. The probability at H4 will give you evidence for colocalization. We will consider a H4 probability above 0.8 as evidence of colocalization.
 
 Determine list of DNAm-SNP sets to perform colocalization on. The command below will i) grep all rsids from the SNP column ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
 
