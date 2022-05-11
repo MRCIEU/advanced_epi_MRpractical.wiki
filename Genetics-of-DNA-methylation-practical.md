@@ -125,14 +125,15 @@ exposure_dat <- clumped %>%
 head(exposure_dat)
 ```
 
-Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
+Q3. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. This is the distribution of number of independent mQTLs per DNAm site. 
 
 ```{r}
 length(unique(probe))
 length(unique(exposure_dat$exposure))
 ```
 
-Q3. How many probes with a mQTL have multiple mQTLs?
+Q4. How many probes with a mQTL have multiple mQTLs?
+The command below will first calculate the number of mQTLs for each probe and then summarise the number of mQTLs per probe.
 
 ```{r}
 exposure_dat %>%
@@ -143,7 +144,7 @@ exposure_dat %>%
 ```
 
 ### c. Extract mQTL variants from Triglycerides GWAS
-We are now going to extract the mQTL variants from the GWAS.
+We are now going to extract the 17 mQTL variants from the triglycerides GWAS using the openGWAS resource.
 
 ```{r}
 outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
@@ -157,11 +158,11 @@ In order to perform MR the effect of a SNP on an outcome and exposure must be ha
 ```{r}
 dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
-Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits. We can use this information to perform Mendelian randomisation.
+Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits. We can use this information to perform Mendelian randomization.
 
 ## 2. Perform basic MR analysis of each DNAm site on Triglycerides (DNAm --> triglycerides)
 
-The `mr()` function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`.
+The `mr()` function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`. The `wald ratio` is the causal estimate for a single genetic variant. It is gene-outcome effect scaled to a unit change in the gene-exposure effect, e.g. if gene-outcome = 0.5 & gene-exposure = 0.5, then exposure-outcome effect due to G is 1 eg beta triglycerides divided by beta cpg. If there are multiple additional independent mQTLs then the Wald ratios are meta-analyzed using the inverse variance weighted (IVW) method.
 
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
