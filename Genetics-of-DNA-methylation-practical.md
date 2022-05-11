@@ -252,21 +252,24 @@ The MR analysis doesn't necessarily support a causal role of DNAm on triglycerid
 Colocalization will test 5 different hypotheses:
 
 H0: neither trait (triglycerides and DNAm) has a genetic association in the region
+
 H1: only trait 1 has a genetic association in the region.
+
 H2: only trait 2 has a genetic association in the region.
-H3: both traits are associated, but with different causal variants
-H4: both traits are associated, and share a single causal variant
 
-For each of the hypothesis coloc will give you a probability. The probability at H4 will give you evidence for colocalization. We will consider a H4 probability above 0.8 as evidence of colocalization.
+H3: both traits are associated, but with different causal variants.
 
-Determine list of DNAm-SNP sets to perform colocalization on. The command below will i) grep all rsids from the SNP column ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
+H4: both traits are associated, and share a single causal variant.
+
+For each of the hypothesis coloc will give you a probability. The H4 probability will give you evidence for colocalization as both traits share a single variant. We will consider a H4 probability above 0.8 as evidence of colocalization.
+
+We are going to generate a list of DNAm-SNP sets to perform colocalization on. The command below will i) grep all rsids from the SNP column from the MR results ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
 
 ```{r}
 tocoloc <- res2 %>%
   filter(!grepl("All", SNP)) %>%
   mutate(fdr = p.adjust(p, "fdr")) %>%
   filter(fdr < 0.05)
-save(tocoloc, file="tocoloc.rdata")
 ```
 
 We now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalization you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
