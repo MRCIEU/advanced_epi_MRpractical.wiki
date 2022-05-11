@@ -271,8 +271,9 @@ tocoloc <- res2 %>%
   mutate(fdr = p.adjust(p, "fdr")) %>%
   filter(fdr < 0.05)
 ```
+Q9. How many SNP-CpG pairs have you selected for the coloc analysis?
 
-We now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalization you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
+From the MR analysis, we now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalization you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
 
 ```{r}
 o <- lapply(unique(tocoloc$exposure), function(cpg)
@@ -282,6 +283,7 @@ o <- lapply(unique(tocoloc$exposure), function(cpg)
   })
 ```
 
+For each region, for example `o[[1]]`, mQTL estimates are extracted.
 After extracting these data from API we now need to reformat it for the colocalization analysis. We will extract SNP chromosome and position from the SNP identifier. 
 
 ```{r}
@@ -291,10 +293,10 @@ cpgregions <- o %>% bind_rows() %>%
     snpchr=as.numeric(gsub("chr", "", snpchr)),
     snppos=as.numeric(snppos)
   )
-str(cpgregions)
+head(cpgregions)
 ```
 
-Perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS
+Perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS.
 
 ```{r, message=FALSE, echo=FALSE}
 colocres <- lapply(1:nrow(tocoloc), function(i)
