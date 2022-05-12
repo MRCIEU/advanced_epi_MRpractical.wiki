@@ -328,8 +328,7 @@ colocres <- lapply(1:nrow(tocoloc), function(i)
   return(x)
 }) %>% bind_rows()
 ```
-
-We are now going to check the distribution of P(H4)
+`colocres` contains your colocalization results. We are now going to check the distribution of P(H4) in a plot.
 
 ```{r}
 ggplot(colocres, aes(x=h4)) + geom_histogram() +
