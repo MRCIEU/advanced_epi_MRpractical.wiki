@@ -42,30 +42,9 @@ query
 res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
 clumped<-content(res) %>% lapply(., as_tibble) %>% bind_rows
 ```
-
-## 1. Gather and organise data
-
-### a. Get GWAS and mQTL data
-
-OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
-
-
-Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
-
-You can check the study characteristics like this:
-
-```{r}
-gwasinfo("ieu-a-302")
-```
-
-
-
-
-
-
-
-
-Q2. What does the term effect allele mean? What is the effect allele and effect size of the rs76131938-cg24032190 mQTL in `clumped`? See below for descriptions of the columns of the GoDMC data.
+> Q1. What does the term effect allele mean? 
+> What is the effect allele and effect size of the rs76131938-cg24032190 mQTL in `clumped`? 
+> See below for descriptions of the columns of the GoDMC data.
 
 The most relevant column names in `clumped` are the following:
 
@@ -91,6 +70,29 @@ You can address the question by using the following command.
 ```{r}
 clumped[which(clumped$cpg%in%c("cg24032190")),]
 ```
+## 1. Gather and organise data
+
+### a. Get GWAS and mQTL data
+
+OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
+
+
+Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
+
+You can check the study characteristics like this:
+
+```{r}
+gwasinfo("ieu-a-302")
+```
+
+
+
+
+
+
+
+
+
 
 ### b. Format clumped data for MR analysis
 In this practical we are going to use DNAm as exposure.
