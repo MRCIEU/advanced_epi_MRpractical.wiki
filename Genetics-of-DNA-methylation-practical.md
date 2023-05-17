@@ -136,12 +136,21 @@ outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
 > Q5. For how many of the mQTLs did we obtain GWAS summary statistics? Were there any proxies found?
 
 ### d. Harmonise exposure and outcome data
-In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
+To perform MR, the effects of the SNPs in the exposure and outcome datasets, `exposure_dat` and `outcome_dat`, respectively, 
+must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data.
 
 ```{r}
 dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
-Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits. We can use this information to perform Mendelian randomization.
+Here `action 1` means that all alleles are coded on the forward strand, i.e. alleles are not "flipped".
+
+Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits.
+
+We will perform MR for each exposure-outcome pair in the data, 
+in this case for each CpG site and triglycerides. 
+We use the `TwoSampleMR::mr` function as follows.
+
+
 
 ## 2. Perform basic MR analysis of each DNAm site on Triglycerides (DNAm --> triglycerides)
 
