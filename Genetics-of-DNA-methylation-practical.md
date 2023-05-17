@@ -6,7 +6,7 @@ We will perform Mendelian Randomization (MR) analysis of DNAm on triglycerides. 
 1. **Identify genetic instruments** for the DNA methylation (exposure).
 2. **Extract summary statistics for genetic instruments** for their associations with triglyceride levels (outcome).
 3. **Evaluate causal effect** of DNAm (exposure) on triglycerides (outcome) using Mendelian randomization.
-4. Test if MR analyses support causal influence of DNAm on triglycerides.
+4. **Test possible causal hypotheses** consistent with MR analyses
 5. (Optional) **Determine if the genetic factors for exposure and outcome are shared** using colocalization.
 
 To get started, open RStudio Cloud and load the required libraries for the practical.
@@ -157,7 +157,7 @@ The MR function returns a data frame of estimates of the causal effect of the ex
   of the instrument with the outcome (triglycerides) by the association with the exposure (CpG site)
 - `mr_iv2` meta-analyses the wald ratios for individual CpG sites that have multiple independent genetic variants 
 
-We can visualize these causal estimates using a "miamiplot".
+We can visualise these causal estimates using a "miamiplot".
 Here, the x-axis represents the cpg position (chromosomes are shown at the top) 
 and the y-axis represents the causal estimates (`b`).
 
@@ -186,7 +186,7 @@ ggplot(res, aes(x=position, y=b)) +
 res[res$fdr < 0.05,c("exposure", "method","b","pval","fdr")]
 ```
 
-## 4. **Compare possible causal hypotheses consistent with MR analyses**
+## 4. Test possible causal hypotheses consistent with MR analyses
 
 Up to this point, we have uncovered evidence that triglyceride levels and DNAm 
 may be influenced by common genetic variants.
