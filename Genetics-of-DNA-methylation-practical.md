@@ -100,7 +100,7 @@ exposure_dat <- TwoSampleMR::format_data(
 head(exposure_dat)
 ```
 
-Q3. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. 
+Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. 
 
 ```{r}
 length(unique(probe))
@@ -111,11 +111,8 @@ Q4. How many probes with a mQTL have multiple mQTLs?
 The command below will first calculate the number of mQTLs for each probe and then summarise the number of mQTLs per probe.
 
 ```{r}
-exposure_dat %>%
-  group_by(exposure) %>%
-  dplyr::summarise(n_mqtl=n()) %>%
-  group_by(n_mqtl) %>%
-  dplyr::summarise(number_probes=n())
+table(exposure_dat$exposure)
+table(table(exposure_dat$exposure))
 ```
 
 ### c. Extract mQTL variants from Triglycerides GWAS
