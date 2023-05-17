@@ -67,7 +67,7 @@ The most relevant column names in `clumped` are the following:
 |hetisq|heterogeneity statistic I^2 from mQTL meta-analysis|
 |clumped|If clumped==TRUE, then only the 'index' mQTL is provided|
 
-You can address the question by using the following command.
+HINT: You can address the question by using the following command.
 
 ```{r}
 clumped[which(clumped$cpg%in%c("cg24032190")),]
