@@ -23,14 +23,14 @@ library(coloc)
 ```
 
 ## 1. **Identify genetic instruments** for DNA methylation (exposure).
-GoDMC published a large [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs of >400,000 CpG sites in blood were meta-analysed across 36 European cohorts. In this practical we are going to look at a subset of 14 probes.
+GoDMC published a large meta-analysis of genetic influences on DNA methylation levels. They generated a [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs of >400,000 CpG sites in blood were meta-analysed across 36 European cohorts. In this practical we are going to look at a subset of 14 probes.
 
 ```{r}
 probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg00574958","cg17058475","cg06500161","cg09737197","cg01082498","cg22171829","cg10192877","cg11024682","cg27243685")
 probe
 ```
 
-The mQTL statistics will be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1). We will get mQTL statistics for the 17 probes with a pvalue<1e-4 
+The mQTL statistics can also be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1). We are going to use the API to download mQTL statistics for 17 probes with a pvalue<1e-4.
 
 ```{r}
 query <- list(
