@@ -100,57 +100,40 @@ exposure_dat <- TwoSampleMR::format_data(
 head(exposure_dat)
 ```
 
-Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. 
+> Q2. How many probes have at least one mQTL detected in whole blood from the GoDMC meta analysis results. 
 
 ```{r}
 length(unique(probe))
 length(unique(exposure_dat$exposure))
 ```
 
-Q4. How many probes with a mQTL have multiple mQTLs?
-The command below will first calculate the number of mQTLs for each probe and then summarise the number of mQTLs per probe.
+> Q3. How many probes with a mQTL have multiple mQTLs?
 
 ```{r}
 table(exposure_dat$exposure)
 table(table(exposure_dat$exposure))
 ```
 
-### c. Extract mQTL variants from Triglycerides GWAS
+## 2. **Extract statistics for genetic instruments** for their associations with triglyceride levels (outcome). 
 
-## 1. Gather and organise data
+We will obtain these statistics from the GWAS of triglyceride levels produced by the Global Lipids Genetics Consortium (GLGC).
+Statistics for most GWAS can be conveniently obtained from **OpenGWAS** ([https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/)),
+an online database of manually curated GWAS summary statistics developed and hosted in Bristol at the MRC IEU. 
 
-### a. Get GWAS and mQTL data
-
-OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
-
-Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
-
-You can check the study characteristics like this:
+In the database, each GWAS has a unique identifier. A complete list can obtained from the website (https://gwas.mrcieu.ac.uk/). 
+The identifier for the GLGC triglyceride GWAS is "ieu-a-302". Information about this GWAS can be obtained as follows:
 
 ```{r}
 gwasinfo("ieu-a-302")
 ```
-## 1. Gather and organise data
+> Q4. What is the sample size of the GLGC triglyceride GWAS?
 
-### a. Get GWAS and mQTL data
-
-OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
-
-Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
-
-You can check the study characteristics like this:
+We download the GWAS summary statistics for our list of mQTLs as follows:
 
 ```{r}
-gwasinfo("ieu-a-302")
+outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302") 
 ```
-
-We are now going to extract the 17 mQTL variants from the triglycerides GWAS using the openGWAS resource.
-
-```{r}
-outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
-  
-```
-Q5. How many variants have you extracted from the triglycerides GWAS?
+> Q5. For how many of the mQTLs did we obtain GWAS summary statistics? Were there any proxies found?
 
 ### d. Harmonise exposure and outcome data
 In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data. `Action 1` means that all alleles are coded on the forward strand, i.e. do not attempt to flip alleles.
