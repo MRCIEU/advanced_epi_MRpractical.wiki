@@ -259,84 +259,73 @@ For each of the hypothesis coloc will give you a probability. The H4 probability
 We are going to generate a list of DNAm-SNP sets to perform colocalization on. The command below will i) grep all rsids from the SNP column from the MR results ii) perform a multiple testing adjustment on the SNPs iii) keep only SNPs with fdr<0.05.
 
 ```{r}
-tocoloc <- res2 %>%
-  filter(!grepl("All", SNP)) %>%
-  mutate(fdr = p.adjust(p, "fdr")) %>%
-  filter(fdr < 0.05)
+res2.single$fdr <- p.adjust(res2.single$p,"fdr")
+tocoloc <- res2.single[res2.single$fdr < 0.05,]
 ```
 Q9. How many SNP-CpG pairs have you selected for the coloc analysis?
 
-From the MR analysis, we now have CpGs with mQTLs that are potentially causal on triglycerides. For colocalization you need summary statistics for all SNPs in the region (not only the index SNPs). We are now going to extract all mQTL estimates from GoDMC API for these cpgs. 
+For colocalization, we will need summary statistics for all SNPs near these CpG sites, not just the 
+mQTLs that remain following clumping. We use the GoDMC API to extract these mQTL statistics.
 
 ```{r}
-o <- lapply(unique(tocoloc$exposure), function(cpg)
+unclumped <- lapply(unique(tocoloc$exposure), function(cpg)
   {
     o <- POST("http://api.godmc.org.uk/v0.1/query", body = list(cpgs=cpg), encode = "json")
     content(o) %>% lapply(., as_tibble) %>% bind_rows
   })
 ```
 
+The output `unclumped` is a list containing a data frame of mQTL summary statistics for each CpG site.
+We merge these into a single data frame.
+
 For each region, for example `o[[1]]`, mQTL estimates are extracted.
 After extracting these data from API we now need to reformat it for the colocalization analysis. We will extract SNP chromosome and position from the SNP identifier. 
 
 ```{r}
-cpgregions <- o %>% bind_rows() %>%
-  separate(name, into=c("snpchr", "snppos", "snptype"), sep=":") %>%
-  mutate(
-    snpchr=as.numeric(gsub("chr", "", snpchr)),
-    snppos=as.numeric(snppos)
-  )
+cpgregions <- bind_rows(unclumped)
+cpgregions$snpchr <- as.numeric(sub("chr(.*):.*:.*", "\\1", cpgregions$name))
+cpgregions$snppos <- as.numeric(sub(".*:(.*):.*", "\\1", cpgregions$name))
+cpgregions$snptype <- sub(".*:.*:(.*)", "\\1", cpgregions$name)
 head(cpgregions)
 ```
 
-We perform colocalization for each DNAm-SNP set that associated with triglycerides GWAS. For each region we will select SNPs that are in a 1 Mb region around the index SNP. We will only conduct colocalization if we have mQTL estimates on 10 or more SNPs.
+We perform colocalization for each SNP-CpG pair that associated with triglycerides GWAS in the MR analysis above. For each region we will select SNPs that are in a 1 Mb region around the index SNP. We will only conduct colocalization if we have mQTL estimates on 10 or more SNPs.
 
 ```{r, message=FALSE, echo=FALSE}
-colocres <- lapply(1:nrow(tocoloc), function(i)
-{
+dist <- 1000000
+colocres <- lapply(1:nrow(tocoloc), function(i) {
+  ID <- tocoloc$id.outcome[i]
   CPG <- tocoloc$exposure[i]
   RSID <- tocoloc$SNP[i]
-  a <- subset(cpgregions, cpg == CPG)
-  CHR <- subset(a, rsid == RSID)$snpchr
-  POS <- subset(a, rsid == RSID)$snppos
-  region <- paste0(CHR, ":", POS-1000000, "-", POS+1000000)
-  a <- subset(a, snpchr==CHR & snppos > (POS-1000000) & snppos < (POS+1000000))
-  if(nrow(a) < 10)
-  {
+  CHR <- cpgregions$snpchr[cpgregions$rsid==RSID][1]
+  POS <- cpgregions$snppos[cpgregions$rsid==RSID][1]
+  region <- cpgregions[with(cpgregions, cpg==CPG & snpchr==CHR & snppos > (POS-dist) & snppos < (POS+dist)),]
+  if (nrow(region) < 10)
     return(NULL)
-  }
-  out <- suppressMessages(extract_outcome_data(a$rsid, tocoloc$id.outcome[i]))
-  aexp <- format_data(a, snp_col="rsid", beta_col="beta_a1", se_col="se", effect_allele_col = "a1", other_allele_col = "a2", samplesize_col = "samplesize", phenotype_col = "cpg", eaf_col = "freq_a1")
-  colocdat <- suppressMessages(harmonise_data(aexp, out, action=1))
-  if(nrow(colocdat) < 10)
-  {
+  out.dat <- suppressMessages(extract_outcome_data(region$rsid, ID))
+  region.dat <- format_data(region, snp_col="rsid", beta_col="beta_a1", se_col="se", effect_allele_col = "a1", other_allele_col = "a2", samplesize_col = "samplesize", phenotype_col = "cpg", eaf_col = "freq_a1")
+  coloc.dat <- suppressMessages(harmonise_data(region.dat, out.dat, action=1))
+  if(nrow(coloc.dat) < 10)
     return(NULL)
-  }
-  d1 <- list(beta=colocdat$beta.exposure, varbeta=colocdat$se.exposure^2, type="quant", N=colocdat$samplesize.exposure, sdY=1, snp=colocdat$SNP, pvalues=colocdat$pval.exposure)
-  d2 <- list(beta=colocdat$beta.outcome, varbeta=colocdat$se.outcome^2, type="quant", N=colocdat$samplesize.outcome, sdY=1, snp=colocdat$SNP, pvalues=colocdat$pval.outcome)
-  maf <- colocdat$eaf.exposure
+  exp.dat <- with(coloc.dat, list(beta=beta.exposure, varbeta=se.exposure^2, type="quant", N=samplesize.exposure, sdY=1, snp=SNP, pvalues=pval.exposure))
+  out.dat <- with(coloc.dat, list(beta=beta.outcome, varbeta=se.outcome^2, type="quant", N=samplesize.outcome, sdY=1, snp=SNP, pvalues=pval.outcome))
+  maf <- coloc.dat$eaf.exposure
   maf[maf > 0.5] <- 1 - maf[maf > 0.5]
-  sink("/dev/null")
-  cr <- suppressMessages(suppressWarnings(coloc.abf(d1, d2, MAF=maf)))
-  sink()
+  cr <- suppressWarnings(coloc.abf(exp.dat, out.dat, MAF=maf))
   x <- tibble(rsid=RSID, cpg=CPG, chr=CHR, pos=POS, outcome=tocoloc$outcome[i], h4=cr$summary['PP.H4.abf'])
   return(x)
 }) %>% bind_rows()
 ```
-`colocres` contains your colocalization results. We are now going to check the distribution of P(H4) in a plot.
+`colocres` contains your colocalization results. We now check the probabilities for hypothesis H4 (see above).
 
 ```{r}
 ggplot(colocres, aes(x=h4)) + geom_histogram() +
   facet_grid(. ~ outcome) +
   labs(x="Coloc P(H4)")
-ggsave("fig_coloc.pdf")
 ```
 
-Q10. How many of the 5 regions colocalize at p(h4) > 0.8? Some regions might be missing due to the low number of SNPs.
+> Q10. How many of the 5 regions colocalize at p(h4) > 0.8? Some regions might be missing due to the low number of SNPs.
 
-```{r}
-table(colocres$h4 > 0.8, colocres$outcome)
-```
 
 
 
