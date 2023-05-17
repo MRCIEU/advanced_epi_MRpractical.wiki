@@ -193,17 +193,9 @@ may be influenced by common genetic variants.
 
 This finding is consistent with two potential hypotheses:
 
-1. There is a causal path (*vertical pleiotropy*) eg a causal relationship where the DNAm level is on the pathway from genetic variant to trait.
+1. *Vertical pleiotropy*: There is a causal path eg a causal relationship where the DNAm level is on the causal path from genetic variant to trait. (Genotype -> DNAm -> Triglycerides)
 
-```
-Genotype -> DNAm -> Triglycerides
-```
-
-2. There is a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways.  *horizontal pleiotropy*
-
-```
-DNAm <- Genotype -> triglycerides
-```
+2. *Horizontal pleiotropy*: There is a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways. (DNAm <- Genotype -> triglycerides)
 
 The 'vertical pleiotropy' hypothesis implies that the effect estimates of DNAm on triglyceride levels
 should be consistent for different mQTLs. 
@@ -235,7 +227,7 @@ res2.single$ivw.p <- res2.ivw$p[idx]
 res2.single[order(res2.single$exposure,res2.single$p),c("exposure","SNP","b","p","ivw.b","ivw.p")]
 ```
 
-> Q7. We can now compare MR effects and pvalues from one instrument vs all meta-analysed instruments.
+> Q8. We can now compare MR effects and pvalues from one instrument vs all meta-analysed instruments.
 In how many instances is the IVW association stronger than the MR estimate of a single SNP? What does this tell you?
 
 ## 4. Genetic colocalization (Optional)
