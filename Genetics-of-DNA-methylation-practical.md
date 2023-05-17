@@ -193,9 +193,9 @@ may be influenced by common genetic variants.
 
 This finding is consistent with two potential hypotheses:
 
-1. *Vertical pleiotropy*: There is a causal path eg a causal relationship where the DNAm level is on the causal path from genetic variant to trait. (Genotype -> DNAm -> Triglycerides)
+1. *Vertical pleiotropy*: There is a causal relationship where the DNAm level is on the causal path from genetic variant to trait. (Genotype -> DNAm -> Triglycerides)
 
-2. *Horizontal pleiotropy*: There is a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways. (DNAm <- Genotype -> triglycerides)
+2. *Horizontal pleiotropy*: There is a noncausal relationship where the SNP influences the trait and DNAm independently through independent different pathways. (DNAm <- Genotype -> triglycerides)
 
 The 'vertical pleiotropy' hypothesis implies that the effect estimates of DNAm on triglyceride levels
 should be consistent for different mQTLs. 
@@ -254,7 +254,7 @@ We are going to generate a list of DNAm-SNP sets to perform colocalization on. T
 res2.single$fdr <- p.adjust(res2.single$p,"fdr")
 tocoloc <- res2.single[res2.single$fdr < 0.05,]
 ```
-Q9. How many SNP-CpG pairs have you selected for the coloc analysis?
+> Q9. How many SNP-CpG pairs have you selected for the coloc analysis?
 
 For colocalization, we will need summary statistics for all SNPs near these CpG sites, not just the 
 mQTLs that remain following clumping. We use the GoDMC API to extract these mQTL statistics.
