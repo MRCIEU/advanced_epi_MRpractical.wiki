@@ -238,9 +238,6 @@ res2.single[order(res2.single$exposure,res2.single$p),c("exposure","SNP","b","p"
 > Q7. We can now compare MR effects and pvalues from one instrument vs all meta-analysed instruments.
 In how many instances is the IVW association stronger than the MR estimate of a single SNP? What does this tell you?
 
-```{r}
-sum(comparison$minpval > comparison$ivwpval)
-```
 ## 4. Genetic colocalization (Optional)
 
 The MR analysis doesn't necessarily support a causal role of DNAm on triglycerides, however this analysis could be expanded by performing colocalization of DNAm and triglycerides at the mQTLs that genetically associate with triglycerides. Genetic colocalization analysis will evaluate  the extent to which a mQTL SNP and a GWA SNP were due to shared genetic factors (and not, for example, LD between independent causal variants). If you find evidence of colocalization then a causal effect of genotype with DNA methylation on triglycerides as a consequence of linkage disequilibrium will be excluded.
