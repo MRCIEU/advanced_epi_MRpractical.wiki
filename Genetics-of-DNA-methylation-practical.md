@@ -82,36 +82,8 @@ m<-match(clumped$cpg,y$name)
 clumped<-data.frame(clumped,y[m,c("chromosome","position")])
 ```
 
-
-
-
-
-## 1. Gather and organise data
-
-### a. Get GWAS and mQTL data
-
-OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
-
-
-Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
-
-You can check the study characteristics like this:
-
-```{r}
-gwasinfo("ieu-a-302")
-```
-
-
-
-
-
-
-
-
-
-
-
-We are now going to reformat data for the MR analysis. We use the [TwoSampleMR package](https://mrcieu.github.io/TwoSampleMR/) for the MR analysis. You need to indicate which columns in the `clumped` mQTL data represent `rsid`,`beta`,`se`,`pval`,`eaf`, `effect allele` and `other allele`.
+We will use this data to perform 2-sample Mendelian randomization using the [TwoSampleMR](https://mrcieu.github.io/TwoSampleMR/) R package. 
+The package requires the data to be in a specific format eg. you need to indicate which columns in the `clumped` mQTL data represent `rsid`,`beta`,`se`,`pval`,`eaf`, `effect allele` and `other allele`.
 
 ```{r}
 exposure_dat <- clumped %>%
@@ -150,6 +122,34 @@ exposure_dat %>%
 ```
 
 ### c. Extract mQTL variants from Triglycerides GWAS
+
+## 1. Gather and organise data
+
+### a. Get GWAS and mQTL data
+
+OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
+
+Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
+
+You can check the study characteristics like this:
+
+```{r}
+gwasinfo("ieu-a-302")
+```
+## 1. Gather and organise data
+
+### a. Get GWAS and mQTL data
+
+OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
+
+Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
+
+You can check the study characteristics like this:
+
+```{r}
+gwasinfo("ieu-a-302")
+```
+
 We are now going to extract the 17 mQTL variants from the triglycerides GWAS using the openGWAS resource.
 
 ```{r}
