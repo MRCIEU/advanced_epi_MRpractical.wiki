@@ -86,10 +86,8 @@ We will use this data to perform 2-sample Mendelian randomization using the [Two
 The package requires the data to be in a specific format eg. you need to indicate which columns in the `clumped` mQTL data represent `rsid`,`beta`,`se`,`pval`,`eaf`, `effect allele` and `other allele`.
 
 ```{r}
-exposure_dat <- clumped %>%
-  ungroup() %>%
-  {TwoSampleMR::format_data(
-    dat=.,
+exposure_dat <- TwoSampleMR::format_data(
+    dat=clumped,
     snp_col="rsid", 
     phenotype_col="cpg",
     beta_col="beta_a1",
@@ -98,8 +96,7 @@ exposure_dat <- clumped %>%
     other_allele_col="a2",
     pval_col="pval",
     samplesize_col="samplesize",
-    eaf="freq_a1"
-  )}
+    eaf="freq_a1")
 head(exposure_dat)
 ```
 
