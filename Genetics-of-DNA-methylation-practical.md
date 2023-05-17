@@ -135,7 +135,6 @@ outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
 ```
 > Q5. For how many of the mQTLs did we obtain GWAS summary statistics? Were there any proxies found?
 
-### d. Harmonise exposure and outcome data
 To perform MR, the effects of the SNPs in the exposure and outcome datasets, `exposure_dat` and `outcome_dat`, respectively, 
 must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data.
 
@@ -144,21 +143,20 @@ dat <- harmonise_data(exposure_dat, outcome_dat, action=1)
 ```
 Here `action 1` means that all alleles are coded on the forward strand, i.e. alleles are not "flipped".
 
-Once the exposure and outcome data are harmonised, we have effects and standard errors for each instrument SNP available for the exposure and outcome traits.
+We now have harmonised effects and standard errors for each instrument SNP available for the exposure and outcome traits.
 
-We will perform MR for each exposure-outcome pair in the data, 
+We will perform MR using the `mr()` function for each exposure-outcome pair in the data, 
 in this case for each CpG site and triglycerides. 
 We use the `TwoSampleMR::mr` function as follows.
-
-
-
-## 2. Perform basic MR analysis of each DNAm site on Triglycerides (DNAm --> triglycerides)
-
-The `mr()` function will perform each MR method for each combination of exposure-outcome traits eg, for each probe MR will be run. The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods. We will select `inverse variance weighted` method and `wald ratio`. The `wald ratio` is the causal estimate for a single genetic variant. It is gene-outcome effect scaled to a unit change in the gene-exposure effect, e.g. if gene-outcome = 0.5 & gene-exposure = 0.5, then exposure-outcome effect due to G is 1 eg beta triglycerides divided by beta cpg. If there are multiple additional independent mQTLs then the Wald ratios are meta-analyzed using the inverse variance weighted (IVW) method.
 
 ```{r}
 res <- mr(dat, method_list=c("mr_ivw", "mr_wald_ratio"))
 ```
+The MR function returns a data frame of estimates of the causal effect of the exposure on the outcome for a range of different MR methods for each CpG. We will use two MR methods: `inverse variance weighted` method and `wald ratio`. 
+- `mr_wald_ratio` calculates the causal estimate for each single genetic variant by dividing association 
+  of the instrument with the outcome (triglycerides) by the association with the exposure (CpG site)
+- `mr_iv2` meta-analyses the wald ratios for individual CpG sites that have multiple independent genetic variants 
+
 We are now going to merge the MR results with the cpg annotations and adjust the results for multiple testing and format the cpg chromosome column.
 
 ```{r}
