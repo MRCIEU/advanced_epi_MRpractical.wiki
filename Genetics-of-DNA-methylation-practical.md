@@ -23,7 +23,7 @@ library(coloc)
 ```
 
 ## 1. **Identify genetic instruments** for DNA methylation (exposure).
-GoDMC published a large [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs of CpG sites profiled on the 450k array in blood were meta-analysed across 36 European cohorts. In this practical we are going to look at a subset of 14 probes.
+GoDMC published a large [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs of >400,000 CpG sites in blood were meta-analysed across 36 European cohorts. In this practical we are going to look at a subset of 14 probes.
 
 ```{r}
 probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg00574958","cg17058475","cg06500161","cg09737197","cg01082498","cg22171829","cg10192877","cg11024682","cg27243685")
