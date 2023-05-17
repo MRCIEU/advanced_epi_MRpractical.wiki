@@ -157,27 +157,34 @@ The MR function returns a data frame of estimates of the causal effect of the ex
   of the instrument with the outcome (triglycerides) by the association with the exposure (CpG site)
 - `mr_iv2` meta-analyses the wald ratios for individual CpG sites that have multiple independent genetic variants 
 
-We are now going to merge the MR results with the cpg annotations and adjust the results for multiple testing and format the cpg chromosome column.
+We can visualize these causal estimates using a "miamiplot".
+Here, the x-axis represents the cpg position (chromosomes are shown at the top) 
+and the y-axis represents the causal estimates (`b`).
 
+For this plot, we will need chromosomal locations.
 ```{r}
-res <- inner_join(
-  res, 
-  clumped %>% select(cpg, position,chromosome) %>% filter(!duplicated(cpg)), by=c("exposure"="cpg")) %>% 
-  mutate(cpgchr = as.numeric(gsub("chr", "", chromosome)), fdr=p.adjust(pval, "fdr"))
+idx <- match(res$exposure, clumped$cpg)
+res$cpgchr <- clumped$chromosome[idx]
+res$position <- clumped$position[idx]
 ```
-
-We are now going to plot the MR estimates in a miamiplot. The x-axis represents the cpg position (chromosomes are shown at the top) whereas the y-axis represents the MR estimates (betas). 
-
+We also want to identify associations that survive adjustment for multiple tests (FDR < 0.05).
 ```{r}
-ggplot(res %>% filter(method %in% c("Inverse variance weighted", "Wald ratio")), aes(x=position, y=b)) +
+res$fdr <- p.adjust(res$pval, "fdr")
+```
+Finally we are ready to generate the plot.
+```{r}
+ggplot(res, aes(x=position, y=b)) +
   geom_point(aes(b, colour=fdr < 0.05, shape=method)) +
   facet_grid(outcome ~ cpgchr, scale="free_x", space="free_x") +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank(), legend.position="bottom") +
   labs(x="DNAm site location", y="MR estimate")
-ggsave("fig_mr_miami.pdf", width=10, height=5)
 ```
 
-Q6. How many MR associations show a FDR<0.05?
+> Q6. How many MR associations are statistically significant at FDR<0.05?
+
+```{r}
+res[res$fdr < 0.05,c("exposure", "method","b","pval","fdr")]
+```
 
 ## 3. Test if MR analyses support causal influence of DNAm on triglycerides
 
