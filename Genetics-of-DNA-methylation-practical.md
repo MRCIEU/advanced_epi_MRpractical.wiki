@@ -1,20 +1,15 @@
 ---
-Mendelian Randomization analysis of DNAm on triglycerides
+Evaluation of causal effect of DNAm on triglycerides using Mendelian randomization
 ---
 
-We will perform Mendelian Randomization (MR) analysis of DNAm on triglycerides. The workflow for performing MR is as follows:
-1. Select instruments for the exposure (DNAm) and extract the instruments from OpenGWAS.
-2. Perform basic MR analysis of each DNAm site on Triglycerides.
-3. Test if MR analyses support causal influence of DNAm on triglycerides.
-4. Perform colocalization analysis
+We will perform Mendelian Randomization (MR) analysis of DNAm on triglycerides. To evaluate causal effects, we will utilize the following steps:
+1. **Identify genetic instruments** for the DNA methylation (exposure).
+2. **Extract summary statistics for genetic instruments** for their associations with triglyceride levels (outcome).
+3. **Evaluate causal effect** of DNAm (exposure) on triglycerides (outcome) using Mendelian randomization.
+4. Test if MR analyses support causal influence of DNAm on triglycerides.
+5. (Optional) **Determine if the genetic factors for exposure and outcome are shared** using colocalization.
 
-## 1. Gather and organise data
-
-### a. Get GWAS and mQTL data
-
-OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
-
-Open RStudio Cloud and load the required libraries for the practical.
+To get started, open RStudio Cloud and load the required libraries for the practical.
 
 ```{r}
 library(ieugwasr)
@@ -25,8 +20,36 @@ library(meffil)
 library(dplyr)
 library(tidyr)
 library(coloc)
-
 ```
+
+## 1. **Identify genetic instruments** for DNA methylation (exposure).
+GoDMC published a large [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs of CpG sites profiled on the 450k array in blood were meta-analysed across 36 European cohorts. In this practical we are going to look at a subset of 14 probes.
+
+```{r}
+probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg00574958","cg17058475","cg06500161","cg09737197","cg01082498","cg22171829","cg10192877","cg11024682","cg27243685")
+probe
+```
+
+The mQTL statistics will be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1). We will get mQTL statistics for the 17 probes with a pvalue<1e-4 
+
+```{r}
+query <- list(
+    cpgs = probe,
+    pval = 1e-4,
+    clumped = 1
+)
+query
+res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
+clumped<-content(res) %>% lapply(., as_tibble) %>% bind_rows
+```
+
+## 1. Gather and organise data
+
+### a. Get GWAS and mQTL data
+
+OpenGWAS is a resource developed at the MRC IEU. This resource is a manually curated collection of complete GWAS summary datasets made available as open source files for download, or by querying a database of the complete data. You can search for your GWAS of interest here https://gwas.mrcieu.ac.uk/. In the practical we will use the triglycerides GWAS from the Global Lipids Genetics Consortium.
+
+
 Q1. In OpenGWAS [https://gwas.mrcieu.ac.uk/](https://gwas.mrcieu.ac.uk/) you can find several triglycerides studies. We are going to use triglycerides from GLGC. What is the sample size of this study?
 
 You can check the study characteristics like this:
@@ -35,55 +58,33 @@ You can check the study characteristics like this:
 gwasinfo("ieu-a-302")
 ```
 
-In this practical we are going to look at a subset of 14 probes.
 
-```{r}
-probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg00574958","cg17058475","cg06500161","cg09737197","cg01082498","cg22171829","cg10192877","cg11024682","cg27243685")
-```
 
-GoDMC published a large [mQTL resource](http://mqtldb.godmc.org.uk/) where mQTLs in blood were meta-analysed across 36 European cohorts. The mQTL results will be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1).
 
-```{r}
-query <- list(
-    cpgs = probe,
-    pval = 1e-4,
-    clumped = 1
-)
-res <- POST("http://api.godmc.org.uk/v0.1/query", body = query, encode = "json")
-clumped<-content(res) %>% lapply(., as_tibble) %>% bind_rows
-```
+
+
+
+
 Q2. What does the term effect allele mean? What is the effect allele and effect size of the rs76131938-cg24032190 mQTL in `clumped`? See below for descriptions of the columns of the GoDMC data.
 
-The most relevant column names for this practical are:
+The most relevant column names in `clumped` are the following:
 
-_cpg=450k cpg_
-
-_snp={CHR}:{POS}:{SNP/INDEL} (positions are on build 37, A,C,T,G alleles are coded as SNPs)_
-
-_beta_a1: Regression coefficient of allele 1 from fixed effects meta analysis_
-
-_se: Standard error fixed effects meta analysis_
-
-_pval: Pvalue fixed effects meta analysis_
-
-_samplesize: Samplesize used in fixed effects meta analysis_
-
-_a1: Effect allele_
-
-_a2: Non effect allele_
-
-_freq_a1: Effect allele frequency_
-
-_cistrans: cis=1, Cis: Distance between SNP-CpG <1 MB_
-
-_num_studies: Number of studies used in fixed effects meta analysis_
-
-_direction: Direction for each of 36 cohorts_
-
-_hetisq: I2_
-
-_clumped: TRUE means index SNV_
-
+| column name | description |
+|----+----|
+|cpg|450k CpG probe identifier|
+|snp|{CHR}:{POS}:{SNP/INDEL} (positions are on build 37, A,C,T,G alleles are coded as SNPs)|
+|beta_a1|Regression coefficient of allele 1 from fixed effects meta analysis|
+|se|Standard error fixed effects meta analysis|
+|pval|Pvalue fixed effects meta analysis|
+|samplesize|Samplesize used in fixed effects meta analysis|
+|a1|Effect allele|
+|a2|Non effect allele|
+|freq_a1|Effect allele frequency|
+|cistrans|If cistrans==1, then distance between SNP-CpG <1 MB|
+|num_studies|Number of studies used in fixed effects meta analysis|
+|direction|Direction for each of 36 cohorts|
+|hetisq|heterogeneity statistic I^2 from mQTL meta-analysis|
+|clumped|If clumped==TRUE, then only the 'index' mQTL is provided|
 
 You can address the question by using the following command.
 
