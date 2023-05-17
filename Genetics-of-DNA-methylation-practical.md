@@ -30,7 +30,7 @@ probe<-c("cg24032190","cg13598010","cg17839216","cg14628260","cg15723468","cg005
 probe
 ```
 
-The mQTL statistics can also be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1). We are going to use the API to download mQTL statistics for 17 probes with a pvalue<1e-4.
+The mQTL statistics can also be obtained from the [GoDMC API](http://api.godmc.org.uk/v0.1). We are going to use the API to download mQTL statistics for 17 probes with a pvalue<1e-4. We are only going to download clumped SNPs for each CpG site.
 
 ```{r}
 query <- list(
