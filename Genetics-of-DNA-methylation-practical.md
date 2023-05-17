@@ -186,58 +186,57 @@ ggplot(res, aes(x=position, y=b)) +
 res[res$fdr < 0.05,c("exposure", "method","b","pval","fdr")]
 ```
 
-## 3. Test if MR analyses support causal influence of DNAm on triglycerides
+## 4. **Compare possible causal hypotheses consistent with MR analyses**
 
-The MR results indicate that some of the DNAm sites that are genetically influenced by genetic factors also influence triglycerides.
+Up to this point, we have uncovered evidence that triglyceride levels and DNAm 
+may be influenced by common genetic variants.
 
-One model is that there is a causal path (vertical pleiotropy) eg a causal relationship where the DNAm level is on the pathway from genetic variant to trait.
+This finding is consistent with two potential hypotheses:
+
+1. There is a causal path (*vertical pleiotropy*) eg a causal relationship where the DNAm level is on the pathway from genetic variant to trait.
 
 ```
 Genotype -> DNAm -> Triglycerides
 ```
 
-Another model is horizontal pleiotropy eg. a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways.
+2. There is a noncausal relationship where the variant influences the trait and DNAm independently through independent different pathways.  *horizontal pleiotropy*
 
 ```
 DNAm <- Genotype -> triglycerides
 ```
 
-Under the vertical pleiotropy model, we would expect that the effect estimates of DNAm on triglycerides are consistent when estimated using different instruments for DNAm. Many of the DNAm sites do have multiple independent instruments, so we can try to perform this analysis.
+The 'vertical pleiotropy' hypothesis implies that the effect estimates of DNAm on triglyceride levels
+should be consistent for different mQTLs. 
+Thus, for CpG sites with multiple mQTLs, we can evaluate this hypothesis.
 
-We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, than if we use any one instrument alone.
- 
+Hence, we apply 2-sample MR to each SNP-CpG pair for CpG sites with multiple mQTLs.
 First we perform 2 sample MR on each SNP individually. This will give the `wald ratio` for each SNP and `inverse variance weighted` estimates across all instruments.
 
 ```{r}
-res2 <- mr_singlesnp(dat, all_method="mr_ivw")
+sites.with.multiple.mqlts <- names(which(table(dat$exposure)>1))
+res2 <- TwoSampleMR::mr_singlesnp(
+  dat[dat$exposure %in% sites.with.multiple.mqlts,], 
+  all_method="mr_ivw")
 ```
-Q7. Please check `res2`. Are there any probes with multiple SNPs where both single SNP estimates are strong and have the same direction of effect?
-```{r}
-res2[which(res2$p<0.05),]
-```
-
-
-Next we want to compare the MR estimates eg compare MR estimates from one instrument vs all instruments.
+> Q7. Are there any CpG sites where single SNP estimates are similar?
 
 ```{r}
-mcpg <- filter(res2, grepl("All", SNP))$exposure %>% unique
-comparison <- res2 %>% 
-  filter(exposure %in% mcpg) %>%
-  filter(!is.na(p)) %>%
-  group_by(exposure, outcome) %>%
-  do({
-    x <- .
-    t1 <- x %>% 
-      filter(!grepl("All", SNP)) %>%
-      {tibble(exposure=.$exposure[1], minpval=min(.$p), n=nrow(.))}
-    t2 <- x %>%
-      filter(grepl("All", SNP)) %>%
-      {tibble(exposure=.$exposure[1], ivwpval=.$p[1])}
-    inner_join(t1, t2, by="exposure")
-  })
-str(comparison)
+res2.single <- res2[grepl("^rs",res2$SNP),]
+res2.single[order(res2.single$exposure,res2.single$p),c("exposure","SNP","b","p")]
 ```
-Q8. Please check `comparison`. In how many instances is the IVW association is stronger than the strongest Wald ratio? What does this tell you?
+
+We will formulate the analysis by hypothesising that the IVW association for `DNAm -> triglycerides` is substantially stronger when combined across all instruments, then if we use any one instrument alone.
+
+```{r}
+res2.ivw <- res2[grepl("^All",res2$SNP),c("exposure","b","p")]
+idx <- match(res2.single$exposure, res2.ivw$exposure)
+res2.single$ivw.b <- res2.ivw$b[idx]
+res2.single$ivw.p <- res2.ivw$p[idx]
+res2.single[order(res2.single$exposure,res2.single$p),c("exposure","SNP","b","p","ivw.b","ivw.p")]
+```
+
+> Q7. We can now compare MR effects and pvalues from one instrument vs all meta-analysed instruments.
+In how many instances is the IVW association stronger than the MR estimate of a single SNP? What does this tell you?
 
 ```{r}
 sum(comparison$minpval > comparison$ivwpval)
