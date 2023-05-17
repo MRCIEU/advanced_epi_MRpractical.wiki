@@ -135,6 +135,8 @@ outcome_dat <-extract_outcome_data(exposure_dat$SNP, "ieu-a-302")
 ```
 > Q5. For how many of the mQTLs did we obtain GWAS summary statistics? Were there any proxies found?
 
+## 3. **Evaluate causal effect** of DNAm (exposure) on triglycerides (outcome) using Mendelian randomization.
+
 To perform MR, the effects of the SNPs in the exposure and outcome datasets, `exposure_dat` and `outcome_dat`, respectively, 
 must be harmonised to be relative to the same allele. To do this you need to have `SNP`, `beta`, `se`, `effect_allele`, `other allele` and `effect allele frequency` in both your exposure and your outcome data.
 
