@@ -72,6 +72,20 @@ The most relevant column names in `clumped` are the following:
 ```{r}
 clumped[which(clumped$cpg%in%c("cg24032190")),]
 ```
+To use this data in genetic colocalisation later, we need to add the genomic location of each CpG site. 
+
+To add chromosome and position for each CpG site, we use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations) as follows:
+
+```{r}
+y<-meffil.get.features("450k")
+m<-match(clumped$cpg,y$name)
+clumped<-data.frame(clumped,y[m,c("chromosome","position")])
+```
+
+
+
+
+
 ## 1. Gather and organise data
 
 ### a. Get GWAS and mQTL data
@@ -96,18 +110,7 @@ gwasinfo("ieu-a-302")
 
 
 
-### b. Format clumped data for MR analysis
-In this practical we are going to use DNAm as exposure.
 
-We need to get the data in the right format and add cpg annotations e.g. chromosome and position for the cpgs.
-
-To add cpg annotations you can use [meffil](https://github.com/perishky/meffil/wiki/Extracting-CpG-annotations) using the commands below.
-
-```{r}
-y<-meffil.get.features("450k")
-m<-match(clumped$cpg,y$name)
-clumped<-data.frame(clumped,y[m,c("chromosome","position")])
-``` 
 We are now going to reformat data for the MR analysis. We use the [TwoSampleMR package](https://mrcieu.github.io/TwoSampleMR/) for the MR analysis. You need to indicate which columns in the `clumped` mQTL data represent `rsid`,`beta`,`se`,`pval`,`eaf`, `effect allele` and `other allele`.
 
 ```{r}
